@@ -1,12 +1,12 @@
 {
   "mac": {
-    "file": "Porthold-Mac.zip",
+    "file": "Porthold.dmg",
     "label": "Mac",
-    "kind": "zip"
+    "kind": "dmg"
   },
   "windows": {
-    "file": "Porthold-Windows.zip",
+    "file": "Porthold-Setup.exe",
     "label": "Windows",
-    "kind": "zip"
+    "kind": "exe"
   }
 }

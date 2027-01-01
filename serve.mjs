@@ -16,12 +16,14 @@ const types = {
   ".js": "text/javascript; charset=utf-8",
   ".mjs": "text/javascript; charset=utf-8",
   ".svg": "image/svg+xml",
+  ".ico": "image/x-icon",
   ".png": "image/png",
   ".jpg": "image/jpeg",
   ".jpeg": "image/jpeg",
   ".json": "application/json; charset=utf-8",
   ".zip": "application/zip",
   ".dmg": "application/x-apple-diskimage",
+  ".exe": "application/vnd.microsoft.portable-executable",
 };
 
 function safeFile(urlPath) {
@@ -41,11 +43,16 @@ const server = http.createServer((req, res) => {
   }
   const ext = path.extname(file);
   const headers = { "content-type": types[ext] || "application/octet-stream" };
-  if (ext === ".zip" || ext === ".dmg") {
+  if (ext === ".zip" || ext === ".dmg" || ext === ".exe") {
     headers["content-disposition"] = `attachment; filename="${path.basename(file)}"`;
   }
   res.writeHead(200, headers);
-  fs.createReadStream(file).pipe(res);
+  const stream = fs.createReadStream(file);
+  stream.on("error", () => {
+    if (!res.headersSent) res.writeHead(500, { "content-type": "text/plain; charset=utf-8" });
+    res.end();
+  });
+  stream.pipe(res);
 });
 
 server.listen(port, "127.0.0.1", () => {
