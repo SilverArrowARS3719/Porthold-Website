@@ -1,6 +1,6 @@
 {
-  "version": "1.0.3",
-  "notes": "Copy the GitHub install prompt, update from GitHub, and keep projects that were already running.",
+  "version": "1.0.4",
+  "notes": "An AI can claim another free port even if it already holds other projects.",
   "windows": "https://github.com/SilverArrowARS3719/Porthold/archive/refs/heads/main.zip",
   "mac": "https://github.com/SilverArrowARS3719/Porthold/archive/refs/heads/main.zip"
 }
